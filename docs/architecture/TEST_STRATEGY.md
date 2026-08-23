@@ -57,6 +57,7 @@ Before a release:
 dotnet restore
 dotnet build -c Release
 dotnet test -c Release
+dotnet list package --vulnerable --include-transitive
 ```
 
 Run PHP syntax checks for the companion application.

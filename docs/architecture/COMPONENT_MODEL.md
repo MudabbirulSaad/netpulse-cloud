@@ -62,14 +62,9 @@ public interface IDnsProbeService
         CancellationToken cancellationToken = default);
 }
 
-public interface IPhpNodeClient
-{
-    Task<CompanionNodeStatus> GetStatusAsync(
-        CancellationToken cancellationToken = default);
-}
 ```
 
-These signatures are architectural guidance rather than fixed API requirements.
+These signatures describe the implemented probe boundaries.
 
 ## HTTP probe behavior
 
@@ -95,8 +90,6 @@ These signatures are architectural guidance rather than fixed API requirements.
 
 The shared host resolver keeps DNS behavior replaceable in unit tests and avoids automated-test dependence on public DNS.
 
-## Companion-node behavior
+## Companion-node boundary
 
-The PHP client is optional for the main page and must fail softly.
-
-A companion outage should result in an unavailable/degraded companion state rather than a failed main application request.
+The PHP Status Node is intentionally not called during .NET request handling. The primary application exposes only a boolean indicating whether the external node URL is configured. Azure's independent availability test owns the cross-runtime health observation, so a PHP outage cannot make the primary application unhealthy.

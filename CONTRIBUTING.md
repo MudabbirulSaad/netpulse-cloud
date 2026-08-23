@@ -37,6 +37,8 @@ Avoid vague messages such as `update`, `changes`, or `final`.
 dotnet restore
 dotnet build -c Release
 dotnet test -c Release
+dotnet format --verify-no-changes
+dotnet list package --vulnerable --include-transitive
 ```
 
 For PHP files, run a syntax check before release.

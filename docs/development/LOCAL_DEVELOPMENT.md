@@ -59,6 +59,8 @@ Before merging meaningful work:
 restore
 build
 test
+format verification
+dependency vulnerability scan
 review staged diff
 review documentation impact
 ```
@@ -68,6 +70,8 @@ Lint the PHP application with:
 ```bash
 find php/netpulse-status-node -name '*.php' -exec php -l {} \;
 ```
+
+Verify that `/`, `/health`, `/version`, and `/assets/site.css` succeed; unknown routes and direct implementation paths such as `/router.php`, `/lib/runtime.php`, and `/default` must return a controlled error without exposing source or configuration.
 
 ## Troubleshooting
 

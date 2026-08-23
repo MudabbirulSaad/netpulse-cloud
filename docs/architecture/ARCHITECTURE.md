@@ -7,29 +7,27 @@
                         |      Web Browser     |
                         +----------+-----------+
                                    |
-                                   | HTTPS
-                                   v
-+------------------+     +---------+----------+
-| Platform Health  |---->| NetPulse Cloud     |
-| Monitoring       |     | ASP.NET Core       |
-+------------------+     +---------+----------+
-                                   |
-                         +---------+-----------+
-                         |                     |
-                         | HTTP/DNS probes     | optional companion check
-                         v                     v
-                 +-------+-------+     +-------+---------+
-                 | Public Targets |     | PHP Status Node |
-                 +---------------+     | PHP 8.x         |
-                                       +-----------------+
-
-                                   |
-                                   | logs/telemetry
-                                   v
-                         +---------+-----------+
-                         | Cloud Monitoring    |
-                         | Logs / Telemetry    |
-                         +---------------------+
+                  +----------------+----------------+
+                  | HTTPS                           | HTTPS
+                  v                                 v
+        +---------+----------+             +--------+---------+
+        | NetPulse Cloud     |             | PHP Status Node  |
+        | ASP.NET Core       |             | PHP 8.x          |
+        +---------+----------+             +--------+---------+
+                  |                                 |
+                  | HTTP/DNS probes                 | availability test
+                  v                                 v
+          +-------+-------+               +---------+----------+
+          | Public Targets |               | Cloud Monitoring   |
+          +---------------+               | Logs / Telemetry   |
+                                           +---------+----------+
+                                                     ^
+                                                     |
+                                  .NET telemetry/logs and health
+                                                     |
+                                            +--------+--------+
+                                            | Platform Health |
+                                            +-----------------+
 ```
 
 ## Design goals
@@ -61,7 +59,6 @@ Contains:
 
 - HTTP probe implementation
 - DNS probe implementation
-- PHP Status Node client
 - infrastructure timing and timeout behavior
 
 ### NetPulse.Cloud.Web
@@ -80,7 +77,7 @@ Contains:
 
 ### PHP Status Node
 
-A separate PHP 8.x web application providing stable status and health endpoints.
+A separate PHP 8.x web application providing stable status and health endpoints. It remains operationally independent: the .NET application records only whether its externally configured node URL exists, while Azure monitors the PHP health contract from outside both applications.
 
 ## Dependency direction
 

@@ -37,6 +37,6 @@ Maintain a simple table during deployment:
 | `netpulse-cloud-f13755` | Web App | Shared Linux Free F1 plan | Running | Primary monitoring application |
 | `netpulse-status-f13755` | Web App | Shared Linux Free F1 plan | Running | PHP Status Node |
 | `netpulse-linux-f1-plan` | App Service Plan | Free F1 | Ready | Shared Linux hosting |
-| `netpulse-cloud-insights` | Application Insights | Workspace-based | Active | .NET request/dependency telemetry and availability results |
+| `netpulse-cloud-insights` | Application Insights | Workspace-based | Active | .NET request and structured trace telemetry |
 | `netpulse-cloud-logs` | Log Analytics workspace | PerGB2018 | Active | 30-day telemetry store with 0.1 GB/day cap |
 | `netpulse-php-health` | Standard web test | Five-minute frequency, one location | Enabled | External PHP `/health` availability |

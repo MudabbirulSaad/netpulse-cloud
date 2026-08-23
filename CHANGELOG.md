@@ -8,13 +8,19 @@ The project uses Semantic Versioning.
 
 ### Added
 
-- Initial project architecture and technical documentation.
-
 ### Changed
+
+- Updated the test SDK, xUnit runner, xUnit library, and coverage collector to current compatible releases.
+- Normalized the remaining template source files to the repository's enforced LF policy.
 
 ### Fixed
 
+- Aligned the architecture documents with the intentionally decoupled PHP monitoring boundary.
+
 ### Security
+
+- Removed vulnerable legacy transitive packages from both .NET test projects.
+- Blocked direct access to PHP controllers, libraries, and the deployed NGINX configuration while bounding FastCGI timeouts.
 
 ## [0.9.0] - 2026-08-24
 

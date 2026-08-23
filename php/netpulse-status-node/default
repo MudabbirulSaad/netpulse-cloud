@@ -8,6 +8,12 @@ server {
     port_in_redirect off;
     server_tokens off;
 
+    # Clean public routes are dispatched internally. Direct PHP implementation
+    # paths are not part of the public contract.
+    if ($request_uri ~* "(?:\.|%2e)php(?:/|%2f|\?|%3f|$)") {
+        return 404;
+    }
+
     location / {
         try_files $uri $uri/ /router.php?$query_string;
     }
@@ -23,6 +29,24 @@ server {
         log_not_found off;
     }
 
+    location = /default {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    location = /lib {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    location ^~ /lib/ {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
     location ~* [^/]\.php(/|$) {
         fastcgi_split_path_info ^(.+?\.[Pp][Hh][Pp])(|/.*)$;
         fastcgi_pass 127.0.0.1:9000;
@@ -32,9 +56,9 @@ server {
         fastcgi_param PATH_INFO $fastcgi_path_info;
         fastcgi_param QUERY_STRING $query_string;
         fastcgi_intercept_errors on;
-        fastcgi_connect_timeout 300;
-        fastcgi_send_timeout 3600;
-        fastcgi_read_timeout 3600;
+        fastcgi_connect_timeout 30;
+        fastcgi_send_timeout 30;
+        fastcgi_read_timeout 30;
         fastcgi_buffer_size 128k;
         fastcgi_buffers 4 256k;
         fastcgi_busy_buffers_size 256k;

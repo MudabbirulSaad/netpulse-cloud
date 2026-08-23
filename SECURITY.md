@@ -44,6 +44,8 @@ Use structured fields for operational values such as:
 
 Keep the runtime and dependencies on supported versions. Review security-impacting dependency updates before release.
 
+Run `dotnet list package --vulnerable --include-transitive` as part of the release audit and resolve reported advisories before publishing a release.
+
 ## Reporting
 
 When documenting a security problem, provide the affected component, reproduction conditions, and impact without publishing active credentials.

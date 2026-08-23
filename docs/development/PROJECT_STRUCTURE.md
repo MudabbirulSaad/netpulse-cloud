@@ -18,8 +18,6 @@ NetPulse Cloud
 +-- php/
 |   +-- netpulse-status-node/
 |
-+-- scripts/
-|
 +-- docs/
     +-- architecture/
     +-- api/
@@ -43,7 +41,6 @@ Examples:
 
 - HTTP networking
 - DNS resolution
-- companion-service communication
 
 ## Web
 

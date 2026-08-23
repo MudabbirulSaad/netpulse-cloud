@@ -34,7 +34,7 @@ Deployment sequence:
 8. enable platform logs/metrics
 9. configure availability monitoring
 
-The tracked `php/netpulse-status-node/default` NGINX configuration preserves the `/health` and `/version` front-controller contracts and rejects dotfile requests. Configure it at container startup with:
+The tracked `php/netpulse-status-node/default` NGINX configuration preserves the `/health` and `/version` front-controller contracts, rejects dotfile requests, blocks direct controller/library/configuration paths, and bounds FastCGI timeouts. Configure it at container startup with:
 
 ```text
 cp /home/site/wwwroot/default /etc/nginx/sites-available/default && service nginx reload
