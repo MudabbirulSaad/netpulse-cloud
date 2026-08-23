@@ -34,7 +34,7 @@ dotnet test -c Release
 ## Run the PHP Status Node
 
 ```bash
-php -S localhost:8080 -t php/netpulse-status-node
+php -S 127.0.0.1:8080 -t php/netpulse-status-node php/netpulse-status-node/router.php
 ```
 
 Expected local routes:
@@ -61,6 +61,12 @@ build
 test
 review staged diff
 review documentation impact
+```
+
+Lint the PHP application with:
+
+```bash
+find php/netpulse-status-node -name '*.php' -exec php -l {} \;
 ```
 
 ## Troubleshooting

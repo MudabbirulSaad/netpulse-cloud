@@ -16,6 +16,23 @@ The project uses Semantic Versioning.
 
 ### Security
 
+## [0.8.0] - 2026-08-24
+
+### Added
+
+- Added the independent PHP Status Node with a branded status page and `/health` and `/version` JSON contracts.
+- Added external deployment, build, and primary-node settings for the PHP runtime.
+- Added structured PHP request-completion log events.
+
+### Verified
+
+- Verified PHP 8.4.24 locally, linted every PHP file, exercised all routes, and confirmed unknown routes return HTTP 404.
+
+### Security
+
+- Added no-store, content-type, frame, referrer, permissions, and content-security response headers.
+- Removed the PHP identity header, disabled public error display, encoded displayed configuration, and confined local static routing to the asset directory.
+
 ## [0.7.0] - 2026-08-24
 
 ### Added

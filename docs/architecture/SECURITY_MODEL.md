@@ -61,3 +61,7 @@ Detailed exceptions belong in server-side logs.
 Public diagnostic endpoints must use an allowlist of fields.
 
 Never expose the complete application configuration object.
+
+## PHP companion
+
+The PHP Status Node has no user input or database surface. It encodes visible environment settings, disables public error display, removes the PHP identity header, applies a restrictive content-security policy, returns no-store responses, and maps unknown routes to controlled JSON 404 responses. Its local development router serves static files only from the resolved asset directory.

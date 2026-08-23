@@ -60,3 +60,5 @@ dotnet test -c Release
 ```
 
 Run PHP syntax checks for the companion application.
+
+The PHP release check lints every source file and verifies `/`, `/health`, `/version`, an unknown route, security headers, visible deployment/runtime identity, and the absence of the `X-Powered-By` header against a real local PHP server.

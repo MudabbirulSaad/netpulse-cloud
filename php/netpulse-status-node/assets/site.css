@@ -1,0 +1,102 @@
+:root {
+  color-scheme: dark;
+  --ink: #f3f8f6;
+  --muted: #94aaa3;
+  --line: rgba(171, 219, 202, .17);
+  --base: #07110f;
+  --panel: #10221f;
+  --mint: #55e6b5;
+  --mint-soft: #a5f5da;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 72% 0, rgba(62, 191, 151, .16), transparent 34rem),
+    linear-gradient(180deg, var(--base), #06100e);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  opacity: .16;
+  background-image: linear-gradient(rgba(160, 225, 204, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(160, 225, 204, .1) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(black, transparent 78%);
+}
+
+a { color: inherit; text-decoration: none; }
+
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  min-height: 76px;
+  align-items: center;
+  gap: 28px;
+  padding: 0 max(4vw, 26px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(6, 15, 13, .84);
+}
+
+.brand { display: flex; align-items: center; gap: 11px; font-size: .82rem; letter-spacing: .15em; }
+.brand > span { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(85, 230, 181, .62); border-radius: 9px; color: var(--mint); background: rgba(85, 230, 181, .07); font-family: ui-monospace, Consolas, monospace; }
+.brand strong { display: grid; line-height: 1.05; }
+.brand small { margin-top: 4px; color: var(--mint); font-size: .53rem; letter-spacing: .3em; }
+.site-header nav { display: flex; gap: 28px; color: var(--muted); font-size: .77rem; }
+.site-header nav a:hover { color: var(--mint); }
+.live-status { display: flex; justify-content: end; align-items: center; gap: 9px; color: var(--mint-soft); font-family: ui-monospace, Consolas, monospace; font-size: .66rem; letter-spacing: .12em; }
+.live-status i, .status-heading i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(85, 230, 181, .1), 0 0 16px rgba(85, 230, 181, .7); }
+
+main { width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 94px 0 90px; }
+.eyebrow { margin: 0 0 17px; color: var(--mint); font-family: ui-monospace, Consolas, monospace; font-size: .68rem; font-weight: 700; letter-spacing: .18em; }
+.hero { display: grid; grid-template-columns: 1.4fr .72fr; gap: 80px; align-items: center; }
+h1 { margin: 0; font-size: clamp(3.8rem, 7.8vw, 6.8rem); line-height: .92; letter-spacing: -.068em; }
+h1 span { color: transparent; -webkit-text-stroke: 1px rgba(158, 239, 212, .58); }
+.intro { max-width: 620px; margin: 30px 0 0; color: var(--muted); font-size: 1.04rem; line-height: 1.65; }
+.actions { display: flex; gap: 12px; margin-top: 34px; }
+.button { display: inline-flex; min-height: 46px; align-items: center; padding: 0 21px; border: 1px solid var(--line); border-radius: 9px; font-size: .8rem; font-weight: 750; }
+.button.primary { border-color: var(--mint); color: #062219; background: var(--mint); }
+
+.status-card { overflow: hidden; padding: 24px; border: 1px solid rgba(85, 230, 181, .25); border-radius: 18px; background: linear-gradient(150deg, rgba(25, 54, 48, .73), rgba(9, 20, 18, .94)); box-shadow: 0 25px 80px rgba(0, 0, 0, .28); }
+.status-heading { display: flex; align-items: center; gap: 11px; padding-bottom: 20px; border-bottom: 1px solid var(--line); color: var(--mint-soft); font-family: ui-monospace, Consolas, monospace; font-size: .68rem; letter-spacing: .1em; }
+.status-card dl { margin: 6px 0 0; }
+.status-card dl div { display: flex; justify-content: space-between; gap: 18px; padding: 15px 0; border-bottom: 1px solid rgba(171, 219, 202, .1); }
+.status-card dl div:last-child { border: 0; padding-bottom: 0; }
+dt { color: var(--muted); }
+dd { margin: 0; font-family: ui-monospace, Consolas, monospace; text-align: right; overflow-wrap: anywhere; }
+
+.signal-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 84px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.signal-grid article { min-height: 155px; padding: 25px 28px; border-right: 1px solid var(--line); }
+.signal-grid article:last-child { border: 0; }
+.signal-grid span { color: var(--mint); font-family: ui-monospace, Consolas, monospace; font-size: .68rem; }
+.signal-grid strong { display: block; margin-top: 25px; font-size: .87rem; }
+.signal-grid p { margin: 5px 0 0; color: var(--muted); font-size: .75rem; line-height: 1.5; }
+
+.contract-panel { display: grid; grid-template-columns: 1fr 1.05fr; gap: 70px; align-items: end; margin-top: 88px; }
+.contract-panel h2 { margin: 0; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; letter-spacing: -.05em; }
+.route-list { display: grid; border-top: 1px solid var(--line); }
+.route-list a { display: grid; grid-template-columns: 110px 1fr auto; gap: 18px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.route-list code { color: var(--mint); font-size: .72rem; }
+.route-list span { color: var(--muted); font-size: .76rem; }
+.route-list b { display: grid; width: 38px; height: 25px; place-items: center; border-radius: 5px; color: #062219; background: var(--mint); font-size: .6rem; }
+
+footer { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; min-height: 90px; align-items: center; padding: 0 max(4vw, 26px); border-top: 1px solid var(--line); color: var(--muted); font-size: .68rem; }
+footer span:nth-child(2) { text-align: center; font-family: ui-monospace, Consolas, monospace; }
+footer span:last-child { text-align: right; }
+
+@media (max-width: 850px) {
+  .site-header { grid-template-columns: 1fr auto; }
+  .site-header nav { display: none; }
+  .hero, .contract-panel { grid-template-columns: 1fr; gap: 44px; }
+  .signal-grid { grid-template-columns: 1fr; }
+  .signal-grid article { border-right: 0; border-bottom: 1px solid var(--line); }
+  footer { grid-template-columns: 1fr; padding-top: 26px; padding-bottom: 26px; }
+  footer span:nth-child(2), footer span:last-child { text-align: left; }
+}

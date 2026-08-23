@@ -86,7 +86,7 @@ dotnet run --project src/NetPulse.Cloud.Web
 Expected PHP workflow:
 
 ```bash
-php -S localhost:8080 -t php/netpulse-status-node
+php -S 127.0.0.1:8080 -t php/netpulse-status-node php/netpulse-status-node/router.php
 ```
 
 ## Configuration
@@ -101,6 +101,8 @@ NetPulse__ProbeTimeoutSeconds
 NetPulse__BuildIdentifier
 NetPulse__PhpNodeBaseUrl
 ```
+
+The PHP companion uses `NETPULSE_DEPLOYMENT_LABEL`, `NETPULSE_BUILD_IDENTIFIER`, and `NETPULSE_PRIMARY_NODE_URL` environment settings.
 
 No secrets should be committed to the repository.
 
