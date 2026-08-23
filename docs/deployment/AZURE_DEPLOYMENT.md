@@ -34,6 +34,12 @@ Deployment sequence:
 8. enable platform logs/metrics
 9. configure availability monitoring
 
+The tracked `php/netpulse-status-node/default` NGINX configuration preserves the `/health` and `/version` front-controller contracts and rejects dotfile requests. Configure it at container startup with:
+
+```text
+cp /home/site/wwwroot/default /etc/nginx/sites-available/default && service nginx reload
+```
+
 ## Configuration
 
 Use App Service application settings for environment-specific values.
@@ -64,6 +70,9 @@ The independently deployable applications are hosted at:
 ```text
 https://netpulse-starter-f13755.azurewebsites.net/
 https://netpulse-cloud-f13755.azurewebsites.net/
+https://netpulse-status-f13755.azurewebsites.net/
 ```
 
-Both use .NET 8 on Linux App Service in Australia East and share the `netpulse-linux-f1-plan` Free (F1) plan reserved for the NetPulse services. HTTPS-only is enabled. The custom app configures App Service Health Check at `/health`; the verified platform state was one healthy and zero degraded instances. Free F1 does not support Always On or instance replacement, so anonymous public checks may include cold-start delay after inactivity and the health feature supplies monitoring rather than failover.
+All three applications use Linux App Service in Australia East and share the `netpulse-linux-f1-plan` Free (F1) plan reserved for the NetPulse services. The starter and primary application use .NET 8; the companion uses PHP 8.5. HTTPS-only is enabled.
+
+The primary and PHP applications configure App Service Health Check at `/health`. The primary application receives the companion URL through `NetPulse__PhpNodeBaseUrl`; the PHP application receives its deployment label, build identifier, and primary-node URL through external application settings. Free F1 does not support Always On or instance replacement, so anonymous public checks may include cold-start delay after inactivity and the health feature supplies monitoring rather than failover.

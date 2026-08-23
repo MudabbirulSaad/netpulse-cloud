@@ -54,6 +54,8 @@ Implemented .NET event IDs:
 2103 NetPulse.DnsProbe.Failed
 ```
 
+The PHP companion emits `NetPulse.PhpNode.RequestCompleted` with the bounded request path and status code. Azure Log Stream has been verified against known `/health`, `/version`, and controlled 404 traffic.
+
 Suggested fields:
 
 ```text
@@ -95,7 +97,7 @@ Useful views include:
 
 ## PHP monitoring
 
-The PHP Status Node should be monitored with supported mechanisms such as:
+The PHP Status Node is monitored with supported mechanisms such as:
 
 - App Service logs
 - App Service metrics

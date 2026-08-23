@@ -36,7 +36,9 @@ Use the App Service environment/application settings facility.
 
 At least one visible non-secret setting should affect deployed behavior, such as the deployment label.
 
-The current Azure deployment sets `NetPulse__DeploymentLabel` to `Azure Australia East` and `NetPulse__BuildIdentifier` to the abbreviated source commit. Both values are visible through the allowlisted dashboard and diagnostics contract.
+The current Azure deployment sets `NetPulse__DeploymentLabel` to `Azure Australia East`, `NetPulse__BuildIdentifier` to the abbreviated source commit, and `NetPulse__PhpNodeBaseUrl` to the separately deployed PHP node. The safe public contract exposes the label and whether the companion URL is configured, but not the configured URL value.
+
+The PHP node uses `NETPULSE_DEPLOYMENT_LABEL`, `NETPULSE_BUILD_IDENTIFIER`, and `NETPULSE_PRIMARY_NODE_URL`. These settings are also externalized and only bounded, encoded release metadata is displayed.
 
 ## Validation
 

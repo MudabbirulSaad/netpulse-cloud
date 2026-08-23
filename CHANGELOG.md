@@ -28,6 +28,8 @@ The project uses Semantic Versioning.
 ### Verified
 
 - Verified PHP 8.4.24 locally, linted every PHP file, exercised all routes, and confirmed unknown routes return HTTP 404.
+- Verified the independent Azure deployment on PHP 8.5.1 with direct `/health` and `/version` contracts, a controlled JSON 404, HTTPS redirection, denied dotfiles, valid NGINX syntax, and structured live log events.
+- Connected the primary App Service through external configuration and verified its public contract reports the PHP node as configured.
 
 ### Security
 

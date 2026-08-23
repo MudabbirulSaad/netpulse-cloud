@@ -126,8 +126,9 @@ The cloud deployment can use:
 |---|---|---|
 | Azure starter | https://netpulse-starter-f13755.azurewebsites.net/ | Running on Linux App Service |
 | NetPulse Cloud | https://netpulse-cloud-f13755.azurewebsites.net/ | Running on Linux App Service |
+| PHP Status Node | https://netpulse-status-f13755.azurewebsites.net/ | Running on Linux App Service |
 
-The PHP Status Node will be added when its deployment becomes available.
+The primary application's public configuration reports the PHP node as configured. Each application is independently deployable and exposes its own health or status contract.
 
 ## API
 
