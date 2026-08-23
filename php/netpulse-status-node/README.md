@@ -2,6 +2,12 @@
 
 The Status Node is the separately deployable PHP companion for NetPulse Cloud.
 
+Azure App Service uses the tracked `default` NGINX site configuration and the startup command below so public requests follow the same front-controller behavior as local development:
+
+```bash
+cp /home/site/wwwroot/default /etc/nginx/sites-available/default && service nginx reload
+```
+
 ## Routes
 
 - `/` — runtime status page

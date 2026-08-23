@@ -14,11 +14,11 @@ if ($assetRoot !== false && str_starts_with($path, '/assets/')) {
 }
 
 if ($path === '/health' || $path === '/health/') {
-    require __DIR__ . '/health/index.php';
+    require __DIR__ . '/health.php';
 }
 
 if ($path === '/version' || $path === '/version/') {
-    require __DIR__ . '/version/index.php';
+    require __DIR__ . '/version.php';
 }
 
 if ($path === '/') {

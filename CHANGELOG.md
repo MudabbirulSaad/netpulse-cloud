@@ -23,6 +23,7 @@ The project uses Semantic Versioning.
 - Added the independent PHP Status Node with a branded status page and `/health` and `/version` JSON contracts.
 - Added external deployment, build, and primary-node settings for the PHP runtime.
 - Added structured PHP request-completion log events.
+- Added an Azure App Service NGINX configuration that preserves the documented front-controller routes.
 
 ### Verified
 
@@ -31,7 +32,7 @@ The project uses Semantic Versioning.
 ### Security
 
 - Added no-store, content-type, frame, referrer, permissions, and content-security response headers.
-- Removed the PHP identity header, disabled public error display, encoded displayed configuration, and confined local static routing to the asset directory.
+- Removed the PHP identity header, disabled public error display, encoded displayed configuration, confined local static routing to the asset directory, and denied public access to dotfiles.
 
 ## [0.7.0] - 2026-08-24
 

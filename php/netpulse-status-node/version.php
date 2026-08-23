@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once dirname(__DIR__) . '/lib/runtime.php';
+require_once __DIR__ . '/lib/runtime.php';
 
 $metadata = netpulse_metadata();
 netpulse_json([
