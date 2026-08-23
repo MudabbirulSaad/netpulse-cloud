@@ -76,3 +76,5 @@ https://netpulse-status-f13755.azurewebsites.net/
 All three applications use Linux App Service in Australia East and share the `netpulse-linux-f1-plan` Free (F1) plan reserved for the NetPulse services. The starter and primary application use .NET 8; the companion uses PHP 8.5. HTTPS-only is enabled.
 
 The primary and PHP applications configure App Service Health Check at `/health`. The primary application receives the companion URL through `NetPulse__PhpNodeBaseUrl`; the PHP application receives its deployment label, build identifier, and primary-node URL through external application settings. Free F1 does not support Always On or instance replacement, so anonymous public checks may include cold-start delay after inactivity and the health feature supplies monitoring rather than failover.
+
+The telemetry deployment consists of workspace-based `netpulse-cloud-insights`, the `netpulse-cloud-logs` Log Analytics workspace, and the `netpulse-php-health` Standard availability test. The primary App Service uses the supported no-code Linux instrumentation settings. The web test monitors PHP externally; no unsupported PHP server instrumentation is claimed.

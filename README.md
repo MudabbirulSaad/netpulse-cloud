@@ -120,6 +120,8 @@ The cloud deployment can use:
 - Application Insights
 - availability monitoring for the PHP Status Node
 
+The current primary App Service uses workspace-based Application Insights through Azure's supported no-code .NET instrumentation. The PHP node is not described as server-instrumented; its platform logs and external Standard availability test provide the supported operational evidence.
+
 ## Hosted endpoints
 
 | Service | URL | State |

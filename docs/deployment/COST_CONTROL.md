@@ -33,7 +33,10 @@ Maintain a simple table during deployment:
 
 | Resource | Type | Plan/tier | State | Purpose |
 |---|---|---|---|---|
-| TBD | Web App | TBD | TBD | Main application |
-| TBD | Web App | TBD | TBD | PHP Status Node |
-| TBD | App Service Plan | TBD | TBD | Hosting |
-| TBD | Application Insights | TBD | TBD | Telemetry |
+| `netpulse-starter-f13755` | Web App | Shared Linux Free F1 plan | Running | Starter deployment baseline |
+| `netpulse-cloud-f13755` | Web App | Shared Linux Free F1 plan | Running | Primary monitoring application |
+| `netpulse-status-f13755` | Web App | Shared Linux Free F1 plan | Running | PHP Status Node |
+| `netpulse-linux-f1-plan` | App Service Plan | Free F1 | Ready | Shared Linux hosting |
+| `netpulse-cloud-insights` | Application Insights | Workspace-based | Active | .NET request/dependency telemetry and availability results |
+| `netpulse-cloud-logs` | Log Analytics workspace | PerGB2018 | Active | 30-day telemetry store with 0.1 GB/day cap |
+| `netpulse-php-health` | Standard web test | Five-minute frequency, one location | Enabled | External PHP `/health` availability |

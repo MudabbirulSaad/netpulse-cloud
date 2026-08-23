@@ -77,6 +77,20 @@ Check:
 5. generated traffic
 6. live/request views
 
+Workspace-based verification queries should use current time bounds and the appropriate tables:
+
+```kusto
+AppRequests
+| where TimeGenerated > ago(30m)
+| summarize Requests=count(), Failed=countif(Success == false)
+
+AppAvailabilityResults
+| where TimeGenerated > ago(30m)
+| summarize Tests=count(), Successful=countif(Success == true)
+```
+
+Allow for ingestion latency before concluding that configuration failed. Do not expose the Application Insights connection string while inspecting App Service settings.
+
 ## Cost review
 
 Inventory:

@@ -19,3 +19,4 @@ Current decisions:
 - ADR-005 — Health endpoint boundary
 - ADR-006 — Separate PHP Status Node
 - ADR-007 — Semantic versioning and conventional commits
+- ADR-008 — No-code .NET telemetry and external PHP availability

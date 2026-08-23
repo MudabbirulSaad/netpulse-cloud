@@ -83,7 +83,7 @@ The current custom App Service enables Information-level filesystem application 
 
 ## Application Insights
 
-The .NET application should use supported platform integration.
+The .NET application uses the App Service no-code instrumentation path on Linux. The deployment provides the workspace-based connection string through App Service configuration and enables the recommended agent mode. No Application Insights SDK is compiled into the application, which avoids duplicate telemetry paths.
 
 Generate real traffic when validating telemetry.
 
@@ -103,4 +103,8 @@ The PHP Status Node is monitored with supported mechanisms such as:
 - App Service metrics
 - availability checks
 
-Do not assume unsupported automatic request instrumentation.
+The current Standard availability test requests the public `/health` endpoint every five minutes from one Sydney test location. It expects HTTP 200, retries transient failures, validates TLS, and checks certificate lifetime. This is external availability monitoring, not PHP server-side Application Insights instrumentation.
+
+## Telemetry cost boundary
+
+Application telemetry is stored in the shared `netpulse-cloud-logs` workspace with 30-day retention and a 0.1 GB/day ingestion safety cap. Traffic generation is deliberately small and deterministic.

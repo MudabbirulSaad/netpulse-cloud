@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-const NETPULSE_STATUS_VERSION = '0.8.0';
+const NETPULSE_STATUS_VERSION = '0.9.0';
 
 function netpulse_environment(string $name, string $fallback): string
 {
