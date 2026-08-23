@@ -55,3 +55,13 @@ Always verify the deployed application using the App Service HTTPS hostname rath
 Do not commit publish profiles or credentials.
 
 Review deployment-generated files before adding anything to source control.
+
+## Current deployment
+
+The independently deployable starter application is hosted at:
+
+```text
+https://netpulse-starter-f13755.azurewebsites.net/
+```
+
+It uses .NET 8 on Linux App Service in Australia East and shares the `netpulse-linux-f1-plan` Free (F1) plan reserved for the NetPulse services.

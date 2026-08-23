@@ -115,6 +115,14 @@ The cloud deployment can use:
 - Application Insights
 - availability monitoring for the PHP Status Node
 
+## Hosted endpoints
+
+| Service | URL | State |
+|---|---|---|
+| Azure starter | https://netpulse-starter-f13755.azurewebsites.net/ | Running on Linux App Service |
+
+The custom monitoring application and PHP Status Node will be added as their deployments become available.
+
 ## API
 
 See [`docs/api/API_CONTRACT.md`](docs/api/API_CONTRACT.md).
