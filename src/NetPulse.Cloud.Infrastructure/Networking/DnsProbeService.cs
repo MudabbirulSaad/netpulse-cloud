@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using NetPulse.Cloud.Core.Configuration;
 using NetPulse.Cloud.Core.Models;
 using NetPulse.Cloud.Core.Services;
+using NetPulse.Cloud.Core.Validation;
 
 namespace NetPulse.Cloud.Infrastructure.Networking;
 
@@ -39,18 +40,26 @@ public sealed class DnsProbeService(
 
         try
         {
-            var addresses = (await addressResolver.ResolveAsync(hostname, linkedSource.Token))
+            var resolvedAddresses = (await addressResolver.ResolveAsync(hostname, linkedSource.Token))
                 .Distinct()
+                .ToArray();
+
+            if (resolvedAddresses.Length == 0)
+            {
+                return Failure("dns_no_addresses", "The hostname returned no addresses.");
+            }
+
+            if (resolvedAddresses.Any(address => !NetworkAddressPolicy.IsPublic(address)))
+            {
+                return Invalid("target_not_public", "The hostname resolves to a non-public network address.");
+            }
+
+            var addresses = resolvedAddresses
                 .OrderBy(address => address.AddressFamily)
                 .ThenBy(address => address.ToString(), StringComparer.Ordinal)
                 .Take(MaximumReturnedAddresses)
                 .Select(address => address.ToString())
                 .ToArray();
-
-            if (addresses.Length == 0)
-            {
-                return Failure("dns_no_addresses", "The hostname returned no addresses.");
-            }
 
             var result = new DnsProbeResult(
                 hostname,
@@ -95,6 +104,29 @@ public sealed class DnsProbeService(
             logger.LogWarning(
                 NetPulseLogEvents.DnsProbeFailed,
                 exception,
+                "NetPulse.DnsProbe.Failed ProbeType {ProbeType} Target {Target} ElapsedMs {ElapsedMs} Outcome {Outcome} ErrorCode {ErrorCode}",
+                "DNS",
+                hostname,
+                result.ElapsedMs,
+                result.Outcome,
+                result.ErrorCode);
+
+            return result;
+        }
+
+        DnsProbeResult Invalid(string errorCode, string message)
+        {
+            var result = new DnsProbeResult(
+                hostname,
+                ProbeOutcome.Invalid,
+                [],
+                ElapsedMilliseconds(startedAt),
+                checkedAtUtc,
+                errorCode,
+                message);
+
+            logger.LogWarning(
+                NetPulseLogEvents.DnsProbeFailed,
                 "NetPulse.DnsProbe.Failed ProbeType {ProbeType} Target {Target} ElapsedMs {ElapsedMs} Outcome {Outcome} ErrorCode {ErrorCode}",
                 "DNS",
                 hostname,

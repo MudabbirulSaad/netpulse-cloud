@@ -27,6 +27,8 @@ Use the ASP.NET Core test host for routes such as:
 
 Also test invalid probe requests without relying on public internet availability.
 
+The integration host replaces both outbound probe services with deterministic fakes. Current coverage exercises four Razor pages, three diagnostics/configuration endpoints, the health contract, valid probe responses, and invalid input handling.
+
 ### Manual deployment verification
 
 Cloud-specific behavior requires real environment verification:

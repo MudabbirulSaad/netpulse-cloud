@@ -23,6 +23,13 @@ public sealed class NetPulseOptionsValidator : IValidateOptions<NetPulseOptions>
                 $"NetPulse:ProbeTimeoutSeconds must be between {NetPulseOptions.MinimumProbeTimeoutSeconds} and {NetPulseOptions.MaximumProbeTimeoutSeconds}.");
         }
 
+        if (string.IsNullOrWhiteSpace(options.BuildIdentifier) ||
+            options.BuildIdentifier.Length > 64 ||
+            options.BuildIdentifier.Any(char.IsControl))
+        {
+            return ValidateOptionsResult.Fail("NetPulse:BuildIdentifier must contain between 1 and 64 printable characters.");
+        }
+
         if (!string.IsNullOrWhiteSpace(options.PhpNodeBaseUrl))
         {
             if (!Uri.TryCreate(options.PhpNodeBaseUrl, UriKind.Absolute, out var uri) ||

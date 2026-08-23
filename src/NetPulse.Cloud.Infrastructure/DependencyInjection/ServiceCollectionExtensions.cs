@@ -30,7 +30,8 @@ public static class ServiceCollectionExtensions
             {
                 AllowAutoRedirect = false,
                 AutomaticDecompression = DecompressionMethods.All,
-                ConnectTimeout = TimeSpan.FromSeconds(NetPulseOptions.MaximumProbeTimeoutSeconds)
+                ConnectTimeout = TimeSpan.FromSeconds(NetPulseOptions.MaximumProbeTimeoutSeconds),
+                ConnectCallback = SafeSocketConnector.ConnectAsync
             });
 
         return services;

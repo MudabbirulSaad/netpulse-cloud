@@ -16,6 +16,30 @@ The project uses Semantic Versioning.
 
 ### Security
 
+## [0.4.0] - 2026-08-24
+
+### Added
+
+- Added the NetPulse operations dashboard, target policy, diagnostics, and about pages.
+- Added versioned status, version, public-configuration, HTTP-probe, and DNS-probe endpoints.
+- Added a lightweight JSON health contract for cloud health monitoring.
+- Added 12 in-process integration tests covering the public routes and probe API contracts.
+
+### Changed
+
+- Added startup validation for the build identifier and deployment metadata.
+- Serialized probe outcomes as stable JSON names rather than numeric enum values.
+
+### Fixed
+
+- Isolated the two dashboard forms so posting one probe does not validate the other form.
+
+### Security
+
+- Added an allowlisted diagnostics surface and controlled validation-problem responses.
+- Kept production exception details and raw configuration outside the public surface.
+- Rejected DNS result sets containing non-public addresses and pinned HTTP connections to a connection-time validated public address.
+
 ## [0.3.0] - 2026-08-23
 
 ### Added

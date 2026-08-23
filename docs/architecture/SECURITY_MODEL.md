@@ -27,11 +27,16 @@ DNS probing should:
 
 - validate hostname format
 - bound input length
+- reject result sets containing a non-public address
 - return controlled resolution failures
 
 ## Internal-address hardening
 
 HTTP validation rejects localhost names and private, loopback, link-local, documentation, multicast, and otherwise reserved IP literals. The infrastructure service also resolves hostnames before sending and rejects a target if any returned address is non-public.
+
+The HTTP transport performs the same public-address policy at connection time and opens the socket directly to the accepted address. This pins the checked address for that connection and prevents a second hostname lookup from rebinding the request to an internal address.
+
+DNS probes reject the entire result without returning addresses when any resolved address is non-public.
 
 Automatic redirects are disabled. A redirect is reported as a reachable HTTP outcome instead of being followed to a potentially unsafe location.
 

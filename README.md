@@ -98,6 +98,7 @@ Typical settings include:
 ```text
 NetPulse__DeploymentLabel
 NetPulse__ProbeTimeoutSeconds
+NetPulse__BuildIdentifier
 NetPulse__PhpNodeBaseUrl
 ```
 
@@ -106,6 +107,8 @@ No secrets should be committed to the repository.
 ## Health and observability
 
 The main application exposes `/health` for platform health monitoring and emits structured application logs for probe activity.
+
+The interactive dashboard and JSON API share the same validators and probe services. Only public HTTP/HTTPS targets and valid DNS hostnames are accepted; automatic HTTP redirects and non-public resolved addresses are rejected.
 
 The cloud deployment can use:
 
@@ -126,6 +129,19 @@ The custom monitoring application and PHP Status Node will be added as their dep
 ## API
 
 See [`docs/api/API_CONTRACT.md`](docs/api/API_CONTRACT.md).
+
+Local routes include:
+
+```text
+/
+/targets
+/diagnostics
+/about
+/health
+/api/v1/status
+/api/v1/version
+/api/v1/config/public
+```
 
 ## Security
 

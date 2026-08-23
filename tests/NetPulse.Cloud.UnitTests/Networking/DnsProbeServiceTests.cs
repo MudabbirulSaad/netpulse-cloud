@@ -37,6 +37,19 @@ public sealed class DnsProbeServiceTests
     }
 
     [Fact]
+    public async Task ResolveAsync_rejects_result_containing_non_public_address()
+    {
+        var service = CreateService(new StubHostAddressResolver(
+            [IPAddress.Parse("93.184.216.34"), IPAddress.Parse("10.0.0.8")]));
+
+        var result = await service.ResolveAsync("example.com");
+
+        Assert.Equal(ProbeOutcome.Invalid, result.Outcome);
+        Assert.Equal("target_not_public", result.ErrorCode);
+        Assert.Empty(result.Addresses);
+    }
+
+    [Fact]
     public async Task ResolveAsync_maps_socket_failure()
     {
         var service = CreateService(new StubHostAddressResolver(_ => throw new SocketException()));

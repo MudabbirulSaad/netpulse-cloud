@@ -13,6 +13,7 @@
 ```text
 NetPulse__DeploymentLabel
 NetPulse__ProbeTimeoutSeconds
+NetPulse__BuildIdentifier
 NetPulse__PhpNodeBaseUrl
 ```
 
@@ -42,6 +43,7 @@ Configuration should be validated at application startup where practical.
 Examples:
 
 - probe timeout must be within a bounded acceptable range
+- build identifier must be a short printable value
 - optional companion URL must be HTTP/HTTPS
 - missing optional values should degrade safely
 - required values should fail clearly rather than causing ambiguous behavior

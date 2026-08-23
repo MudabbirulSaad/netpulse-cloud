@@ -23,6 +23,8 @@ dotnet run --project src/NetPulse.Cloud.Web
 
 Open the local HTTPS/HTTP address shown by the application.
 
+Useful local routes are `/`, `/targets`, `/diagnostics`, `/health`, and `/api/v1/status`.
+
 ## Run tests
 
 ```bash

@@ -10,5 +10,7 @@ public sealed class NetPulseOptions
 
     public int ProbeTimeoutSeconds { get; set; } = 8;
 
+    public string BuildIdentifier { get; set; } = "local";
+
     public string? PhpNodeBaseUrl { get; set; }
 }

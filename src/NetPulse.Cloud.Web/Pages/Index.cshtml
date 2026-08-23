@@ -1,10 +1,101 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Operations dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="hero-panel">
+    <div>
+        <p class="eyebrow">CLOUD OPERATIONS CONSOLE</p>
+        <h1>Know what responds<br /><span>before users do.</span></h1>
+        <p class="hero-copy">Run controlled HTTP and DNS checks from a compact Azure-hosted dashboard. Inputs are validated before any network request leaves the service.</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="#probes">Run a probe</a>
+            <a class="button button-quiet" asp-page="/Diagnostics">View diagnostics</a>
+        </div>
+    </div>
+    <aside class="service-card" aria-label="Service status">
+        <div class="status-line"><span class="status-dot"></span> SERVICE OPERATIONAL</div>
+        <dl>
+            <div><dt>Deployment</dt><dd>@Model.Metadata.DeploymentLabel</dd></div>
+            <div><dt>Version</dt><dd>v@(Model.Metadata.Version)</dd></div>
+            <div><dt>Build</dt><dd>@Model.Metadata.BuildIdentifier</dd></div>
+            <div><dt>Probe timeout</dt><dd>@Model.Metadata.ProbeTimeoutSeconds seconds</dd></div>
+        </dl>
+    </aside>
+</section>
+
+<section class="metric-grid" aria-label="Platform capabilities">
+    <article><span>01</span><strong>HTTP reachability</strong><small>Status, latency and safe failure details</small></article>
+    <article><span>02</span><strong>DNS resolution</strong><small>Bounded public address discovery</small></article>
+    <article><span>03</span><strong>Cloud diagnostics</strong><small>Health, version and runtime metadata</small></article>
+</section>
+
+<section id="probes" class="section-heading">
+    <div>
+        <p class="eyebrow">LIVE PROBES</p>
+        <h2>Check a public endpoint</h2>
+    </div>
+    <p>Private, loopback, link-local and reserved network ranges are denied by policy.</p>
+</section>
+
+<div class="probe-grid">
+    <article class="probe-panel">
+        <div class="panel-title">
+            <span class="panel-icon">↗</span>
+            <div><h3>HTTP probe</h3><p>Observe a public HTTP or HTTPS response.</p></div>
+        </div>
+        <form method="post" asp-page-handler="Http">
+            <label asp-for="HttpTarget">Target URL</label>
+            <div class="input-action">
+                <input asp-for="HttpTarget" type="url" autocomplete="url" placeholder="https://example.com" />
+                <button type="submit">Probe</button>
+            </div>
+            <span asp-validation-for="HttpTarget" class="validation-message"></span>
+        </form>
+        @if (Model.HttpResult is not null)
+        {
+            var resultClass = Model.HttpResult.Outcome.ToString().ToLowerInvariant();
+            <div class="probe-result @resultClass" aria-live="polite">
+                <div><span class="result-badge">@Model.HttpResult.Outcome</span><strong>@Model.HttpResult.Message</strong></div>
+                <dl>
+                    <div><dt>Status</dt><dd>@(Model.HttpResult.StatusCode?.ToString() ?? "—")</dd></div>
+                    <div><dt>Latency</dt><dd>@Model.HttpResult.ElapsedMs ms</dd></div>
+                    <div><dt>Checked</dt><dd>@Model.HttpResult.CheckedAtUtc.ToString("HH:mm:ss 'UTC'")</dd></div>
+                </dl>
+            </div>
+        }
+    </article>
+
+    <article class="probe-panel">
+        <div class="panel-title">
+            <span class="panel-icon">◎</span>
+            <div><h3>DNS probe</h3><p>Resolve a valid public hostname.</p></div>
+        </div>
+        <form method="post" asp-page-handler="Dns">
+            <label asp-for="DnsHostname">Hostname</label>
+            <div class="input-action">
+                <input asp-for="DnsHostname" autocomplete="url" placeholder="example.com" />
+                <button type="submit">Resolve</button>
+            </div>
+            <span asp-validation-for="DnsHostname" class="validation-message"></span>
+        </form>
+        @if (Model.DnsResult is not null)
+        {
+            var resultClass = Model.DnsResult.Outcome.ToString().ToLowerInvariant();
+            <div class="probe-result @resultClass" aria-live="polite">
+                <div><span class="result-badge">@Model.DnsResult.Outcome</span><strong>@Model.DnsResult.Message</strong></div>
+                <dl>
+                    <div><dt>Addresses</dt><dd>@(Model.DnsResult.Addresses.Count == 0 ? "—" : string.Join(", ", Model.DnsResult.Addresses))</dd></div>
+                    <div><dt>Latency</dt><dd>@Model.DnsResult.ElapsedMs ms</dd></div>
+                    <div><dt>Checked</dt><dd>@Model.DnsResult.CheckedAtUtc.ToString("HH:mm:ss 'UTC'")</dd></div>
+                </dl>
+            </div>
+        }
+    </article>
 </div>
+
+<section class="safety-note">
+    <strong>Safe by design</strong>
+    <p>NetPulse accepts only bounded public targets, suppresses automatic redirects, applies a hard timeout and returns controlled error messages. It never asks for credentials.</p>
+</section>

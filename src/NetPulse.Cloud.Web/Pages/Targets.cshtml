@@ -1,0 +1,48 @@
+@page "/targets"
+@{
+    ViewData["Title"] = "Probe policy";
+}
+
+<section class="page-intro">
+    <p class="eyebrow">TARGET POLICY</p>
+    <h1>Predictable probes,<br /><span>guarded boundaries.</span></h1>
+    <p>NetPulse is deliberately narrow: it inspects public web endpoints and DNS names without becoming a general-purpose network relay.</p>
+</section>
+
+<div class="content-grid">
+    <article class="content-card">
+        <span class="card-number">01</span>
+        <h2>Accepted HTTP targets</h2>
+        <ul class="policy-list">
+            <li>Absolute <code>http://</code> or <code>https://</code> URLs</li>
+            <li>Publicly resolvable hostnames and addresses</li>
+            <li>URLs no longer than 2,048 characters</li>
+            <li>Responses observed without following redirects</li>
+        </ul>
+    </article>
+    <article class="content-card">
+        <span class="card-number">02</span>
+        <h2>Accepted DNS targets</h2>
+        <ul class="policy-list">
+            <li>DNS hostnames with valid labels</li>
+            <li>International names normalized to ASCII</li>
+            <li>Optional trailing root dot</li>
+            <li>Bounded result sets for readable output</li>
+        </ul>
+    </article>
+    <article class="content-card accent-card">
+        <span class="card-number">03</span>
+        <h2>Always denied</h2>
+        <ul class="policy-list">
+            <li>Credentials embedded in URLs</li>
+            <li>Loopback and <code>localhost</code> targets</li>
+            <li>Private, link-local and reserved ranges</li>
+            <li>Malformed, ambiguous or oversized input</li>
+        </ul>
+    </article>
+</div>
+
+<section class="safety-note">
+    <strong>Important</strong>
+    <p>This demonstration reports reachability only. It does not certify service correctness, security, uptime, ownership or availability from other regions.</p>
+</section>

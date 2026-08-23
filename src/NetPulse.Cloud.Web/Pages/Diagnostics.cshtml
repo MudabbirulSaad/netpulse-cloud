@@ -1,0 +1,39 @@
+@page "/diagnostics"
+@inject NetPulse.Cloud.Web.Services.ApplicationMetadata Metadata
+@{
+    ViewData["Title"] = "Diagnostics";
+}
+
+<section class="page-intro">
+    <p class="eyebrow">RUNTIME DIAGNOSTICS</p>
+    <h1>Useful signals,<br /><span>nothing secret.</span></h1>
+    <p>This allowlisted view exposes only the operational metadata needed to identify and verify this deployment.</p>
+</section>
+
+<div class="diagnostic-panel">
+    <div class="diagnostic-status"><span class="status-dot"></span><strong>Application operational</strong></div>
+    <dl class="diagnostic-list">
+        <div><dt>Application</dt><dd>@Metadata.Name</dd></div>
+        <div><dt>Version</dt><dd>@Metadata.Version</dd></div>
+        <div><dt>Build identifier</dt><dd>@Metadata.BuildIdentifier</dd></div>
+        <div><dt>Deployment</dt><dd>@Metadata.DeploymentLabel</dd></div>
+        <div><dt>Environment</dt><dd>@Metadata.EnvironmentName</dd></div>
+        <div><dt>Runtime</dt><dd>@Metadata.Runtime</dd></div>
+        <div><dt>OS</dt><dd>@Metadata.OperatingSystem</dd></div>
+        <div><dt>Architecture</dt><dd>@Metadata.Architecture</dd></div>
+        <div><dt>Probe timeout</dt><dd>@Metadata.ProbeTimeoutSeconds seconds</dd></div>
+        <div><dt>PHP node</dt><dd>@(Metadata.PhpNodeConfigured ? "Configured" : "Not configured")</dd></div>
+    </dl>
+</div>
+
+<div class="endpoint-grid">
+    <a href="/health"><strong>/health</strong><span>Machine-readable health</span></a>
+    <a href="/api/v1/status"><strong>/api/v1/status</strong><span>Service identity and status</span></a>
+    <a href="/api/v1/version"><strong>/api/v1/version</strong><span>Version and build identity</span></a>
+    <a href="/api/v1/config/public"><strong>/api/v1/config/public</strong><span>Allowlisted public settings</span></a>
+</div>
+
+<section class="safety-note">
+    <strong>Deliberate disclosure</strong>
+    <p>No environment variables, connection strings, credentials, full configuration dumps, internal hostnames or stack traces are rendered here.</p>
+</section>
