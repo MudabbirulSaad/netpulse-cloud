@@ -43,6 +43,7 @@ Example:
 ```text
 NetPulse__DeploymentLabel
 NetPulse__ProbeTimeoutSeconds
+NetPulse__BuildIdentifier
 NetPulse__PhpNodeBaseUrl
 ```
 
@@ -58,10 +59,11 @@ Review deployment-generated files before adding anything to source control.
 
 ## Current deployment
 
-The independently deployable starter application is hosted at:
+The independently deployable applications are hosted at:
 
 ```text
 https://netpulse-starter-f13755.azurewebsites.net/
+https://netpulse-cloud-f13755.azurewebsites.net/
 ```
 
-It uses .NET 8 on Linux App Service in Australia East and shares the `netpulse-linux-f1-plan` Free (F1) plan reserved for the NetPulse services.
+Both use .NET 8 on Linux App Service in Australia East and share the `netpulse-linux-f1-plan` Free (F1) plan reserved for the NetPulse services. HTTPS-only is enabled. Free F1 does not support Always On, so anonymous public checks may include cold-start delay after inactivity.

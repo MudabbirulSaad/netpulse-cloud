@@ -16,6 +16,22 @@ The project uses Semantic Versioning.
 
 ### Security
 
+## [0.5.0] - 2026-08-24
+
+### Added
+
+- Deployed the custom NetPulse Cloud application to a separate Azure App Service on the existing Linux Free F1 plan.
+- Added the verified custom public HTTPS URL to the project documentation.
+
+### Changed
+
+- Applied the deployment label and source build identifier through external App Service settings.
+
+### Verified
+
+- Verified the dashboard, health, status, version, public-configuration, HTTP-probe, and DNS-probe behavior in Azure.
+- Demonstrated the app's stopped state and restored it to a healthy running state.
+
 ## [0.4.0] - 2026-08-24
 
 ### Added

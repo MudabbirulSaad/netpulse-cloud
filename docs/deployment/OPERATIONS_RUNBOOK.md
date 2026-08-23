@@ -85,3 +85,5 @@ Inventory:
 - any automatically created supporting resources
 
 Stop, scale down, or delete resources only when it is safe to do so.
+
+On Free F1, stopping one web app demonstrates lifecycle control but does not reduce the shared plan below its already-free tier. Restore any app needed for live review and verify `/health` returns HTTP 200 after the cold start.
