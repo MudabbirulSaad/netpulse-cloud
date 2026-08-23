@@ -40,6 +40,20 @@ NetPulse.Validation.Rejected
 NetPulse.PhpNode.CheckCompleted
 ```
 
+Implemented .NET event IDs:
+
+```text
+1001 NetPulse.App.Started
+1002 NetPulse.Request.Completed
+1201 NetPulse.Validation.Rejected
+2001 NetPulse.HttpProbe.Started
+2002 NetPulse.HttpProbe.Completed
+2003 NetPulse.HttpProbe.Failed
+2101 NetPulse.DnsProbe.Started
+2102 NetPulse.DnsProbe.Completed
+2103 NetPulse.DnsProbe.Failed
+```
+
 Suggested fields:
 
 ```text
@@ -62,6 +76,8 @@ Application event
           +--> Log Stream
           +--> Application Insights
 ```
+
+The current custom App Service enables Information-level filesystem application logging and filesystem web-server logging. Detailed error messages and failed-request tracing remain disabled. Validation-rejection events record the probe type, stable error code, input length, and request identifier rather than the rejected raw input.
 
 ## Application Insights
 

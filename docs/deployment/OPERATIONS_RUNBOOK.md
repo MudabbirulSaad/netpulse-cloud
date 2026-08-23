@@ -53,6 +53,8 @@ Check:
 4. deterministic `ILogger` event
 5. stream/session refresh
 
+For a deterministic check, request `/api/v1/status`, submit a valid `example.com` probe, and submit a loopback target that should return HTTP 400. Match the resulting `NetPulse.Request.Completed`, probe-completed, and `NetPulse.Validation.Rejected` event names and request identifiers.
+
 ## PHP application returns 404 or blank output
 
 Check:

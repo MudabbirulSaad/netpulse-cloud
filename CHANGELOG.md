@@ -16,6 +16,18 @@ The project uses Semantic Versioning.
 
 ### Security
 
+## [0.7.0] - 2026-08-24
+
+### Added
+
+- Enabled Information-level filesystem application logging and web-server logging for the custom App Service.
+- Documented deterministic startup, request, validation, HTTP-probe, and DNS-probe event contracts.
+
+### Verified
+
+- Matched generated public traffic to structured `NetPulse.HttpProbe.Completed`, `NetPulse.DnsProbe.Completed`, `NetPulse.Validation.Rejected`, and `NetPulse.Request.Completed` events in the live Azure log stream.
+- Verified controlled HTTP 400 input rejection without logging the raw submitted target.
+
 ## [0.6.0] - 2026-08-24
 
 ### Added
