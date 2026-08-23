@@ -1,0 +1,38 @@
+# .NET build outputs
+**/bin/
+**/obj/
+TestResults/
+coverage/
+*.trx
+
+# IDE/user files
+.vs/
+.vscode/*.user
+*.user
+*.suo
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+secrets.json
+
+# Publish/deployment secrets
+*.publishsettings
+**/Properties/PublishProfiles/
+*.pubxml.user
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# Local project-control material
+AGENTS.override.md
+.project-control/
+.evidence/
+Deployment_Portfolio_Task_2_Instructions.md
+
+# OS files
+.DS_Store
+Thumbs.db

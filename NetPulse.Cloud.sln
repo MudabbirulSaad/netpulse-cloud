@@ -1,0 +1,66 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{A4AB5586-8BB6-4827-938B-2E0A4A99C473}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetPulse.Cloud.Core", "src\NetPulse.Cloud.Core\NetPulse.Cloud.Core.csproj", "{4249E55B-AE7C-4882-BE2B-1D6170814F3A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetPulse.Cloud.Infrastructure", "src\NetPulse.Cloud.Infrastructure\NetPulse.Cloud.Infrastructure.csproj", "{039374C1-CE2A-4969-9372-3BEB7026B2FC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetPulse.Cloud.Web", "src\NetPulse.Cloud.Web\NetPulse.Cloud.Web.csproj", "{566CEE58-1C14-4D7C-BFB1-47F37DD5BF68}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{F330B12A-3575-4323-80A5-B4E354587A0B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetPulse.Cloud.UnitTests", "tests\NetPulse.Cloud.UnitTests\NetPulse.Cloud.UnitTests.csproj", "{A7D4DB4F-DBF2-48C8-9B47-548E1EF4377C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetPulse.Cloud.IntegrationTests", "tests\NetPulse.Cloud.IntegrationTests\NetPulse.Cloud.IntegrationTests.csproj", "{7E0218D4-C856-4F6B-BE2B-31F67D0420A8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "samples", "samples", "{61161245-A566-4713-B97C-11649C2A8365}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetPulse.AzureStarter", "samples\NetPulse.AzureStarter\NetPulse.AzureStarter.csproj", "{668553AA-9178-498D-AB82-5889FEC1E580}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4249E55B-AE7C-4882-BE2B-1D6170814F3A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4249E55B-AE7C-4882-BE2B-1D6170814F3A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4249E55B-AE7C-4882-BE2B-1D6170814F3A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4249E55B-AE7C-4882-BE2B-1D6170814F3A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{039374C1-CE2A-4969-9372-3BEB7026B2FC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{039374C1-CE2A-4969-9372-3BEB7026B2FC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{039374C1-CE2A-4969-9372-3BEB7026B2FC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{039374C1-CE2A-4969-9372-3BEB7026B2FC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{566CEE58-1C14-4D7C-BFB1-47F37DD5BF68}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{566CEE58-1C14-4D7C-BFB1-47F37DD5BF68}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{566CEE58-1C14-4D7C-BFB1-47F37DD5BF68}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{566CEE58-1C14-4D7C-BFB1-47F37DD5BF68}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7D4DB4F-DBF2-48C8-9B47-548E1EF4377C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7D4DB4F-DBF2-48C8-9B47-548E1EF4377C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7D4DB4F-DBF2-48C8-9B47-548E1EF4377C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7D4DB4F-DBF2-48C8-9B47-548E1EF4377C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7E0218D4-C856-4F6B-BE2B-31F67D0420A8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7E0218D4-C856-4F6B-BE2B-31F67D0420A8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7E0218D4-C856-4F6B-BE2B-31F67D0420A8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7E0218D4-C856-4F6B-BE2B-31F67D0420A8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{668553AA-9178-498D-AB82-5889FEC1E580}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{668553AA-9178-498D-AB82-5889FEC1E580}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{668553AA-9178-498D-AB82-5889FEC1E580}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{668553AA-9178-498D-AB82-5889FEC1E580}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{4249E55B-AE7C-4882-BE2B-1D6170814F3A} = {A4AB5586-8BB6-4827-938B-2E0A4A99C473}
+		{039374C1-CE2A-4969-9372-3BEB7026B2FC} = {A4AB5586-8BB6-4827-938B-2E0A4A99C473}
+		{566CEE58-1C14-4D7C-BFB1-47F37DD5BF68} = {A4AB5586-8BB6-4827-938B-2E0A4A99C473}
+		{A7D4DB4F-DBF2-48C8-9B47-548E1EF4377C} = {F330B12A-3575-4323-80A5-B4E354587A0B}
+		{7E0218D4-C856-4F6B-BE2B-31F67D0420A8} = {F330B12A-3575-4323-80A5-B4E354587A0B}
+		{668553AA-9178-498D-AB82-5889FEC1E580} = {61161245-A566-4713-B97C-11649C2A8365}
+	EndGlobalSection
+EndGlobal

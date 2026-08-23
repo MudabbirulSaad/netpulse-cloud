@@ -1,0 +1,87 @@
+# Operations Runbook
+
+## Main application startup failure
+
+Check:
+
+1. configured runtime
+2. deployment logs
+3. application logs
+4. configuration binding
+5. Release build output
+6. startup exceptions
+
+## Old deployment appears
+
+Check:
+
+1. target App Service
+2. version endpoint
+3. browser cache
+4. deployment logs
+5. deployed artifact
+
+## Configuration value does not apply
+
+Check:
+
+1. exact key spelling
+2. nested-key mapping
+3. save/apply state
+4. application restart
+5. configuration validation
+6. public safe diagnostics
+
+## Health check reports unhealthy
+
+Check:
+
+1. public `/health`
+2. 2xx response
+3. redirects
+4. authentication requirements
+5. startup errors
+6. configured platform path
+
+## Log stream is empty
+
+Check:
+
+1. application logging enabled
+2. effective log level
+3. current traffic
+4. deterministic `ILogger` event
+5. stream/session refresh
+
+## PHP application returns 404 or blank output
+
+Check:
+
+1. Linux runtime
+2. PHP version
+3. entry point
+4. document root
+5. deployment location
+6. application logs
+
+## Telemetry is empty
+
+Check:
+
+1. correct telemetry resource
+2. integration enabled
+3. application restart
+4. current time range
+5. generated traffic
+6. live/request views
+
+## Cost review
+
+Inventory:
+
+- App Service plan(s)
+- web applications
+- telemetry resources
+- any automatically created supporting resources
+
+Stop, scale down, or delete resources only when it is safe to do so.

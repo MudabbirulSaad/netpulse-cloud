@@ -1,0 +1,65 @@
+# Configuration
+
+## Principles
+
+- source code contains safe defaults only
+- environment-specific values remain external
+- secrets are never committed
+- public diagnostics expose only explicitly approved values
+- configuration keys are stable and documented
+
+## Recommended settings
+
+```text
+NetPulse__DeploymentLabel
+NetPulse__ProbeTimeoutSeconds
+NetPulse__PhpNodeBaseUrl
+```
+
+The double underscore maps naturally to nested ASP.NET Core configuration keys.
+
+## Local configuration
+
+Use:
+
+```text
+appsettings.json
+appsettings.Development.json
+```
+
+If sensitive local values are ever required, use local secret storage rather than checked-in files.
+
+## Cloud configuration
+
+Use the App Service environment/application settings facility.
+
+At least one visible non-secret setting should affect deployed behavior, such as the deployment label.
+
+## Validation
+
+Configuration should be validated at application startup where practical.
+
+Examples:
+
+- probe timeout must be within a bounded acceptable range
+- optional companion URL must be HTTP/HTTPS
+- missing optional values should degrade safely
+- required values should fail clearly rather than causing ambiguous behavior
+
+## Public diagnostics
+
+Safe fields may include:
+
+- application name
+- application version
+- deployment label
+- runtime name/version
+- current UTC time
+
+Do not expose:
+
+- raw environment variable dumps
+- tokens
+- connection strings
+- subscription identifiers
+- filesystem secrets

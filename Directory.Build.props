@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <Authors>NetPulse Contributors</Authors>
+    <Company>NetPulse</Company>
+    <Copyright>Copyright © NetPulse 2026</Copyright>
+    <Deterministic>true</Deterministic>
+    <LangVersion>12.0</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <VersionPrefix>0.1.0</VersionPrefix>
+  </PropertyGroup>
+</Project>
