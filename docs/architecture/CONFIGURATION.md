@@ -36,6 +36,8 @@ Use the App Service environment/application settings facility.
 
 At least one visible non-secret setting should affect deployed behavior, such as the deployment label.
 
+The current Azure deployment sets `NetPulse__DeploymentLabel` to `Azure Australia East` and `NetPulse__BuildIdentifier` to the abbreviated source commit. Both values are visible through the allowlisted dashboard and diagnostics contract.
+
 ## Validation
 
 Configuration should be validated at application startup where practical.

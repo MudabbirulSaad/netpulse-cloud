@@ -16,6 +16,18 @@ The project uses Semantic Versioning.
 
 ### Security
 
+## [0.6.0] - 2026-08-24
+
+### Added
+
+- Configured Azure App Service Health Check to use the lightweight `/health` endpoint.
+- Documented the verified external deployment metadata and Free F1 health behavior.
+
+### Verified
+
+- Verified the external deployment label and source build identifier through the public dashboard and diagnostics API.
+- Verified anonymous `/health` responses and Azure's `100% (Healthy 1 / Degraded 0)` platform state.
+
 ## [0.5.0] - 2026-08-24
 
 ### Added

@@ -20,6 +20,8 @@ It should:
 - avoid dependency on arbitrary third-party targets
 - avoid redirect-only behavior
 
+The Azure App Service Health Check path is `/health`. On the Free F1 plan the health signal and metrics remain useful, but unhealthy-instance replacement is not available.
+
 ## Structured logging
 
 Use `ILogger<T>` and structured fields.

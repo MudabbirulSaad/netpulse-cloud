@@ -106,7 +106,7 @@ No secrets should be committed to the repository.
 
 ## Health and observability
 
-The main application exposes `/health` for platform health monitoring and emits structured application logs for probe activity.
+The main application exposes `/health` for platform health monitoring and emits structured application logs for probe activity. The Azure deployment is configured to use this path for App Service Health Check.
 
 The interactive dashboard and JSON API share the same validators and probe services. Only public HTTP/HTTPS targets and valid DNS hostnames are accepted; automatic HTTP redirects and non-public resolved addresses are rejected.
 

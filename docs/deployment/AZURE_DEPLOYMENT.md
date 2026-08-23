@@ -66,4 +66,4 @@ https://netpulse-starter-f13755.azurewebsites.net/
 https://netpulse-cloud-f13755.azurewebsites.net/
 ```
 
-Both use .NET 8 on Linux App Service in Australia East and share the `netpulse-linux-f1-plan` Free (F1) plan reserved for the NetPulse services. HTTPS-only is enabled. Free F1 does not support Always On, so anonymous public checks may include cold-start delay after inactivity.
+Both use .NET 8 on Linux App Service in Australia East and share the `netpulse-linux-f1-plan` Free (F1) plan reserved for the NetPulse services. HTTPS-only is enabled. The custom app configures App Service Health Check at `/health`; the verified platform state was one healthy and zero degraded instances. Free F1 does not support Always On or instance replacement, so anonymous public checks may include cold-start delay after inactivity and the health feature supplies monitoring rather than failover.
