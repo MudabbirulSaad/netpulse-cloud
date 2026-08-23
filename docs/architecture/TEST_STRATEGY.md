@@ -45,6 +45,8 @@ Automated tests should avoid depending on arbitrary public internet hosts.
 
 Use fakes, test doubles, or controlled local endpoints for external-service behavior where practical.
 
+The probe-service tests use a fake host resolver and HTTP message handler. They exercise success, HTTP error mapping, transport failure, cancellation/timeout mapping, non-public address rejection, and DNS resolution failure without sending network traffic.
+
 ## Release checks
 
 Before a release:

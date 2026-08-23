@@ -31,9 +31,9 @@ DNS probing should:
 
 ## Internal-address hardening
 
-If implementation scope permits, block obvious loopback, link-local, and private-network targets in the public deployment.
+HTTP validation rejects localhost names and private, loopback, link-local, documentation, multicast, and otherwise reserved IP literals. The infrastructure service also resolves hostnames before sending and rejects a target if any returned address is non-public.
 
-This is defensive hardening and should not complicate the core monitoring workflow.
+Automatic redirects are disabled. A redirect is reported as a reachable HTTP outcome instead of being followed to a potentially unsafe location.
 
 ## No shell execution
 

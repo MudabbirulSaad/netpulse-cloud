@@ -73,14 +73,16 @@ These signatures are architectural guidance rather than fixed API requirements.
 
 ## HTTP probe behavior
 
-1. accept only HTTP/HTTPS
+1. accept only HTTP/HTTPS and reject embedded credentials
 2. normalize input
 3. use `IHttpClientFactory`
 4. apply configured timeout
 5. measure elapsed time
 6. return a structured result
-7. treat HTTP error responses as reachable HTTP outcomes
-8. convert transport failures and timeouts into controlled failures
+7. resolve the host and reject any non-public address before sending
+8. do not follow redirects automatically
+9. treat HTTP error responses as reachable HTTP outcomes
+10. convert DNS, transport, and timeout failures into controlled results
 
 ## DNS probe behavior
 
@@ -90,6 +92,8 @@ These signatures are architectural guidance rather than fixed API requirements.
 4. measure elapsed time
 5. return a bounded readable address list
 6. convert resolution failures into controlled results
+
+The shared host resolver keeps DNS behavior replaceable in unit tests and avoids automated-test dependence on public DNS.
 
 ## Companion-node behavior
 

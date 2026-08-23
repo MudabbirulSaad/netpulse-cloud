@@ -46,6 +46,8 @@ Examples:
 - missing optional values should degrade safely
 - required values should fail clearly rather than causing ambiguous behavior
 
+The current probe timeout accepts values from 1 through 30 seconds. Configuration is validated during application startup.
+
 ## Public diagnostics
 
 Safe fields may include:

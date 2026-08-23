@@ -16,6 +16,19 @@ The project uses Semantic Versioning.
 
 ### Security
 
+## [0.3.0] - 2026-08-23
+
+### Added
+
+- Added HTTP and DNS probe contracts with structured outcomes.
+- Added deterministic URL, hostname, address-policy, timeout, and failure-mapping tests.
+- Added infrastructure services with bounded cancellation and structured operational events.
+
+### Security
+
+- Rejected embedded URL credentials, local hostnames, and non-public resolved addresses.
+- Disabled automatic HTTP redirects so a public target cannot redirect a probe into an internal network.
+
 ## [0.2.0] - 2026-08-23
 
 ### Added
