@@ -10,6 +10,18 @@ The project uses Semantic Versioning.
 
 ### Changed
 
+### Fixed
+
+### Security
+
+## [1.0.0] - 2026-08-24
+
+### Added
+
+- Established the first complete release identity across the primary .NET application and the independent PHP Status Node.
+
+### Changed
+
 - Updated the test SDK, xUnit runner, xUnit library, and coverage collector to current compatible releases.
 - Normalized the remaining template source files to the repository's enforced LF policy.
 
